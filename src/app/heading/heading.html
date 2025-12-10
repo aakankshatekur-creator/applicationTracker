@@ -1,0 +1,73 @@
+<div class="header">
+    <div class="header-left">
+
+<h1>Job Application Tracker</h1>
+<p>Welcome back</p>
+</div>
+<div class="header-right">
+<button (click)="openForm()" >Add Applications</button>
+</div>
+</div>
+<div class="modal-backdrop" *ngIf="showForm">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h3>Add New Application</h3>
+      <button class="close-btn" (click)="closeForm()">×</button>
+    </div>
+
+    <form [formGroup]="jobForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <label>Company Name *</label>
+        <input type="text" formControlName="companyName" />
+      </div>
+
+      <div class="form-row">
+        <label>Job Title *</label>
+        <input type="text" formControlName="jobTitle" />
+      </div>
+
+      <div class="form-row two-cols">
+        <div>
+          <label>Job Type *</label>
+          <select formControlName="jobType">
+            <option value="">Select</option>
+            <option value="Full-time">Full-time</option>
+            <option value="Contract">Contract</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Status *</label>
+          <select formControlName="status">
+            <option value="">Select</option>
+            <option value="Pending Interviews">Pending Interviews</option>
+            <option value="Upcoming Interviews">Upcoming Interviews</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row two-cols">
+        <div>
+          <label>Application Date *</label>
+          <input type="date" formControlName="dateApplied" />
+        </div>
+
+        <div>
+          <label>Interview Questions asked</label>
+          <input type="text" formControlName="questions" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Feedback / Notes</label>
+        <textarea rows="3" formControlName="feedback"></textarea>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="secondary-btn" (click)="closeForm()">Cancel</button>
+        <button type="submit" class="primary-btn">Add Application</button>
+      </div>
+    </form>
+  </div>
+</div>

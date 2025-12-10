@@ -1,0 +1,15 @@
+<h2>Job Applications ({{ applications.length }})</h2>
+
+<div *ngFor="let result of applications; let i = index">
+  <p>
+    Company Name: {{ result.companyName }} <br>
+    Job Title: {{ result.jobTitle }} <br>
+    Application Status: {{ result.status }} <br>
+    Date Applied: {{ result.dateApplied }} <br>
+    Interview Questions asked: {{ result.questions }} <br>
+    Feedback: {{ result.feedback }} <br>
+  </p>
+  <button (click)="onEdit(i)">Edit</button>
+  <button (click)="onDelete(i)">Delete</button>
+  <hr>
+</div>

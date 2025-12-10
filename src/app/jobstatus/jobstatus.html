@@ -1,0 +1,27 @@
+<div class="status-grid">
+<div class="status-card total">
+    <div class="status-title">Total Number Of Interviews Scheduled
+        <button (click)="questionsAsked()">All Interview Questions Asked</button>
+    </div>
+    <p>{{interviewsScheduled}}</p>
+</div>
+<div class="status-card pending">
+    <div class="status-title">Pending Interviews</div>
+    <p>{{pendingApplications}}</p>  
+</div>
+<div class="status-card interview">
+    <div class="status-title">Upcoming Interviews</div>
+    <p>{{upcomingInterviews}}</p>
+</div>
+<div class="status-card rejected">
+    <div class="status-title">Rejected</div>
+    <p>{{rejectedApplications}}</p>
+</div>
+
+<div class="status-card question" *ngIf="showQuestions">
+    <div>Interview Question Asked</div> 
+    <ul *ngFor="let question of allQuestions">
+        <li>{{question}}</li>
+    </ul>
+</div>
+</div>
